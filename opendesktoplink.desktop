@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenDesktopLink
+Comment=Open the URL from a .desktop link file in the default browser
+Exec=opendesktoplink %f
+Terminal=false
+NoDisplay=true
+MimeType=application/x-desktop;
+Categories=Utility;

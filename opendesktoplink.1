@@ -1,0 +1,117 @@
+.\" Manpage for OpenDesktopLink.
+.TH OPENDESKTOPLINK 1 "2026-06-26" "OpenDesktopLink @VERSION@" "User Commands"
+.SH NAME
+opendesktoplink \- open the URL from a .desktop link file in the default web browser
+.SH SYNOPSIS
+.B opendesktoplink
+.I file.desktop
+.br
+.B opendesktoplink
+.RB [ \-h | \-\-help ]
+.SH DESCRIPTION
+.B opendesktoplink
+reads a freedesktop.org
+.I .desktop
+file of
+.BR Type=Link ,
+extracts the
+.B URL
+key from its
+.B [Desktop Entry]
+group, and hands that URL to
+.BR xdg\-open (1),
+which opens it in the user's preferred web browser.
+.PP
+Only the
+.B URL
+key is consulted; application entries
+.RB ( Type=Application ,
+which use
+.BR Exec )
+are not executed. This is deliberate \(em the tool opens links, it does not
+launch programs.
+.PP
+.BR xdg\-open (1)
+is located by searching
+.BR PATH ;
+if it is not found there,
+.I /usr/bin/xdg\-open
+is used as a fallback.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print a usage summary, including the exit-status table, and exit with
+status 0.
+.SH "EXIT STATUS"
+.TP
+.B 0
+Success: the URL was handed to
+.BR xdg\-open (1)
+without error, or help was requested.
+.TP
+.B 1
+The specified
+.I .desktop
+file does not exist.
+.TP
+.B 2
+No
+.B URL
+key was found in the file's
+.B [Desktop Entry]
+group.
+.TP
+.B 3
+.BR xdg\-open (1)
+failed; its output, if any, is printed to standard error.
+.TP
+.B 4
+An unexpected error occurred (for example, the file could not be parsed).
+.TP
+.B 64
+Usage error: no argument was given, or the arguments were invalid. This
+value follows the
+.B EX_USAGE
+convention from
+.BR sysexits.h (3).
+.SH "INPUT FORMAT"
+The input is an INI-style freedesktop.org desktop entry. A minimal link
+file looks like:
+.PP
+.RS
+.nf
+[Desktop Entry]
+Type=Link
+Name=GNU
+URL=https://www.gnu.org
+.fi
+.RE
+.SH "DIAGNOSTICS"
+Informational messages (\fBOpening:\fR and the success line) are written to
+standard output; all errors are written to standard error, so the two
+streams can be redirected independently in scripts.
+.SH EXAMPLES
+.TP
+Open a link file:
+.B opendesktoplink ~/Desktop/gnu.desktop
+.TP
+Show help:
+.B opendesktoplink \-\-help
+.TP
+Branch on the result in a script:
+.nf
+if opendesktoplink "$f"; then
+    echo "opened"
+else
+    echo "failed with status $?"
+fi
+.fi
+.SH "SEE ALSO"
+.BR xdg\-open (1),
+.BR sysexits.h (3)
+.PP
+freedesktop.org Desktop Entry Specification:
+.UR https://specifications.freedesktop.org/desktop\-entry\-spec/
+.UE
+.SH AUTHOR
+Mark Wood, 2026, https://www.geekspace.org.

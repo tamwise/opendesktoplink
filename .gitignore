@@ -1,0 +1,14 @@
+# Build output
+/build/
+/dist/
+
+# Compiled binary (root, if you run fpc manually)
+/opendesktoplink
+
+# FPC / linker leftovers
+*.o
+*.ppu
+*.compiled
+*.res
+link.res
+ppas.sh
